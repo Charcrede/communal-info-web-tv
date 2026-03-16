@@ -80,3 +80,22 @@
     @apply bg-background text-foreground;
   }
 }
+
+.article-content {
+  max-width: 700px;
+  margin-left: 20px;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.article-content h2 {
+  margin-top: 40px;
+  font-size: 28px;
+}
+
+.article-content blockquote {
+  border-left: 4px solid #ccc;
+  padding-left: 16px;
+  font-style: italic;
+  color: #555;
+}

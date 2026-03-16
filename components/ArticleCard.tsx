@@ -167,11 +167,13 @@ export default function ArticleCard({ article, index, showFullContent, onToggleC
               <p className='italic font-semibold text-gray-600'>{article.head}</p>
             </div>
             <div className="relative">
-              <p className={`text-gray-700 no-select no-copy dark:text-gray-300 leading-relaxed text-lg transition-all duration-500 ${showFullContent
+              <p
+              dangerouslySetInnerHTML={{ __html: article.content }} className={`article-content text-gray-700 no-select no-copy dark:text-gray-300 leading-relaxed text-lg transition-all duration-500 ${showFullContent
                 ? 'max-h-none'
                 : 'max-h-24 overflow-hidden'
-                }`}>
-                {article.content}
+                }`}
+                >
+                {/* {article.content} */}
               </p>
 
               {/* Gradient overlay for truncated text */}
