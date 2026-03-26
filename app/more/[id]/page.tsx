@@ -15,10 +15,10 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
 
   return {
     title: article?.title || "Chargement...",
-    description: article?.description || "Chargement de l’article...",
+    description: article?.head || "Chargement de l’article...",
     openGraph: {
       title: article?.title,
-      description: article?.description,
+      description: article?.head,
       url: `${baseUrl}/more/${id}`,
       type: "article",
       images: article?.media?.length ? [{ url: article.media[0].url }] : [],
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
     twitter: {
       card: "summary_large_image",
       title: article?.title,
-      description: article?.description,
+      description: article?.head,
       images: article?.media?.length ? [article.media[0].url] : [],
     },
   };
