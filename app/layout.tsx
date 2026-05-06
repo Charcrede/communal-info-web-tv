@@ -18,7 +18,6 @@ const navItems = [
   { name: "La Voix du Conseil Communal", path: "/conseil" },
   { name: "La Voix du Conseiller Local", path: "/conseiller" },
   { name: "Publi-Reportage", path: "/publi-reportage" },
-  { name: "Médias", path: "/medias" }
 ];
 
 function LayoutContent({ children }: { children: React.ReactNode }) {

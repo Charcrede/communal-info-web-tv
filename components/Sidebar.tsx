@@ -52,7 +52,7 @@ export default function Sidebar({ currentCategory, toExclude }: SidebarProps) {
               <div className="flex gap-3">
                 {article.media && (() => {
                   const firstMedia = article.media[0];
-                  const ext = firstMedia.type;
+                  const ext = firstMedia?.type;
 
                   return firstMedia ? (
                     <div className="flex-shrink-0">
