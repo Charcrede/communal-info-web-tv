@@ -46,16 +46,10 @@ export default function ContentList({ rubric, title, subtitle, currentCategory, 
     setLoading(true);
 
     const queryParams = rubric ? `?rubric=${rubric}&page=${pageNum}` : `?page=${pageNum}`;
-    const articleRequest = axios.get(`${apiUrl}/articles/${queryParams}`);
-    const mediaRequest = axios.get(`${apiUrl}/media/${queryParams}`);
+    const response = await axios.get(`${apiUrl}/articles/${queryParams}`);
 
-    const [articleResult, mediaResult] = await Promise.allSettled([articleRequest, mediaRequest]);
-
-    const articleResponse = articleResult.status === "fulfilled" ? articleResult.value : null;
-    const mediaResponse = mediaResult.status === "fulfilled" ? mediaResult.value : null;
-
-    const articleItems = parseItems<Article>(articleResponse);
-    const mediaItems = parseItems<Media>(mediaResponse);
+    const articleItems: Article[] = response?.data?.data?.data ?? [];
+    const mediaItems: Media[] = response?.data?.data?.media ?? [];
 
     const mergedItems = [...articleItems, ...mediaItems].sort(
       (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
@@ -67,9 +61,9 @@ export default function ContentList({ rubric, title, subtitle, currentCategory, 
       setItems(prev => [...prev, ...mergedItems]);
     }
 
-    const articleHasMore = getHasMore(articleResponse, pageNum);
-    const mediaHasMore = getHasMore(mediaResponse, pageNum);
-    setHasMore(articleHasMore || mediaHasMore);
+    const data = response?.data?.data;
+    const hasMorePages = data?.current_page < data?.last_page;
+    setHasMore(hasMorePages);
     setLoading(false);
   };
 
