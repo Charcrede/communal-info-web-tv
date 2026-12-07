@@ -1,14 +1,7 @@
-"use client";
-import ContentList from "@/components/ContentList";
+import { sections } from "@/lib/editorial";
+import { createEditionRoute } from "@/lib/edition-route";
 
-export default function PubliReportagePage() {
-  return (
-    <ContentList
-      rubric="publi-reportage"
-      title="PUBLI-REPORTAGE"
-      subtitle="Contenus sponsorisés et publi-reportages"
-      currentCategory="publi-reportage"
-      toExclude="publi-reportage"
-    />
-  );
-}
+const route = createEditionRoute(sections[3]);
+
+export const generateMetadata = route.generateMetadata;
+export default route.Page;

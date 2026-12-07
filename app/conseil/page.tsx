@@ -1,14 +1,7 @@
-"use client";
-import ContentList from "@/components/ContentList";
+import { sections } from "@/lib/editorial";
+import { createEditionRoute } from "@/lib/edition-route";
 
-export default function ConseilPage() {
-  return (
-    <ContentList
-      rubric="la-voix-du-conseil-communal"
-      title="LA VOIX DU CONSEIL COMMUNAL"
-      subtitle="Décisions et délibérations du conseil municipal"
-      currentCategory="conseil"
-      toExclude="la-voix-du-conseil"
-    />
-  );
-}
+const route = createEditionRoute(sections[1]);
+
+export const generateMetadata = route.generateMetadata;
+export default route.Page;

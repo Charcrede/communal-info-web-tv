@@ -57,7 +57,7 @@ export default function ImageGallery({ images, isOpen, onClose, initialIndex = 0
   const currentMedia = images[currentIndex];
 
   return (
-    <div className="fixed -top-8 bottom-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-sm">
+    <div role="dialog" aria-modal="true" aria-label="Galerie de médias" className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm">
       {/* Header */}
       <div className="absolute top-0 left-0 right-0 z-10 flex justify-between items-center p-4">
         <div className="text-white text-sm">
@@ -65,6 +65,7 @@ export default function ImageGallery({ images, isOpen, onClose, initialIndex = 0
         </div>
         <button
           onClick={onClose}
+          aria-label="Fermer la galerie"
           className="text-white hover:text-gray-300 transition-colors p-2 rounded-full hover:bg-white/10"
         >
           <X size={24} />

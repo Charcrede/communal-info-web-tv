@@ -30,10 +30,11 @@ export interface ArticleCreator {
   name: string;
 }
 export interface Article {
-  id: number;
+  id: string | number;
   title: string;
   content: string;
   excerpt?: string;
+  publish_at?: string | null;
   creator: ArticleCreator;
   created_at: string;
   updated_at: string;

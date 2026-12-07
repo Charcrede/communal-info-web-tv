@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // output: 'export',
+  experimental: { serverComponentsExternalPackages: ['sanitize-html'] },
   eslint: {
     ignoreDuringBuilds: true,
   },

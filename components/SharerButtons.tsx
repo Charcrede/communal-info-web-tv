@@ -1,60 +1,47 @@
-import { useState } from "react";
-import  SocialIcon  from "./SocialIcons";
-import { Article } from "@/types/article";
+"use client";
 
-export default function ShareButtons({ article }: { article: Article }) {
-  const [copied, setCopied] = useState(false);
-  const link = `${window.location.origin}/more/${article.id}`;
+import { useEffect, useState } from "react";
+import SocialIcon from "./SocialIcons";
 
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(link);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000); // reset après 2s
-    } catch (err) {
-      console.error("Erreur copie lien :", err);
-    }
-  };
+export default function SharerButtons({ path, title }: { path: string; title: string }) {
+  const [origin, setOrigin] = useState("");
+  const [feedback, setFeedback] = useState("");
+
+  useEffect(() => setOrigin(window.location.origin), []);
+  if (!origin || !path) return null;
+
+  let link: string;
+  try {
+    const url = new URL(path, origin);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+    link = url.href;
+  } catch {
+    return null;
+  }
+
+  const encodedLink = encodeURIComponent(link);
+  const networks = [
+    { icon: "facebook", name: "Facebook", href: "https://www.facebook.com/sharer/sharer.php?u=" + encodedLink },
+    { icon: "twitter", name: "X", href: "https://twitter.com/intent/tweet?url=" + encodedLink + "&text=" + encodeURIComponent(title) },
+    { icon: "whatsapp", name: "WhatsApp", href: "https://api.whatsapp.com/send?text=" + encodeURIComponent(title + "\n\n" + link) },
+  ] as const;
 
   return (
-    <div className="flex gap-2 mt-2">
-      {/* Copier le lien */}
-      <button
-        onClick={handleCopy}
-        className="text-[#555] dark:text-gray-200 px-2 text-[14px] flex items-center gap-2 bg-gray-100 dark:bg-gray-800 rounded-full p-1"
-      >
-        {copied ? "Lien copié !" : "Partager"} <SocialIcon name="share" fill="#555"/>
-      </button>
-
-      {/* Facebook */}
-      <a
-        href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-blue-600 dark:text-blue-400 hover:underline bg-gray-100 dark:bg-gray-800 rounded-full p-1"
-      >
-        <SocialIcon name="facebook" fill="#555" />
-      </a>
-
-      {/* Twitter */}
-      <a
-        href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(link)}&text=${encodeURIComponent(article.title)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-blue-400 dark:text-blue-300 hover:underline bg-gray-100 dark:bg-gray-800 rounded-full p-1"
-      >
-        <SocialIcon name="twitter" fill="#555" />
-      </a>
-
-      {/* WhatsApp */}
-      <a
-        href={`https://api.whatsapp.com/send?text=${encodeURIComponent(article.title + "\n\n" + link)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-[#555] dark:text-green-400 hover:underline bg-gray-100 dark:bg-gray-800 rounded-full p-1"
-      >
-        <SocialIcon name="whatsapp" fill="#555" />
-      </a>
+    <div className="share-tools" aria-label="Partager cette publication">
+      <button type="button" onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(link);
+          setFeedback("Lien copié");
+        } catch {
+          setFeedback("Impossible de copier le lien");
+        }
+      }}>Copier le lien <SocialIcon name="share" fill="currentColor" /></button>
+      {networks.map(({ icon, name, href }) => (
+        <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={"Partager sur " + name}>
+          <SocialIcon name={icon} fill="currentColor" />
+        </a>
+      ))}
+      <span role="status">{feedback}</span>
     </div>
   );
 }

@@ -1,13 +1,6 @@
-"use client";
-import ContentList from "@/components/ContentList";
+import { createEditionRoute } from "@/lib/edition-route";
 
-export default function HomePage() {
-  return (
-    <ContentList
-      rubric=""
-      title="ACTUALITÉS COMMUNALES, POLITIQUES, SPORTIVES ET AUTRES"
-      subtitle="Restez informés de l'actualité de votre commune"
-      showSidebar={false}
-    />
-  );
-}
+const route = createEditionRoute();
+
+export const generateMetadata = route.generateMetadata;
+export default route.Page;

@@ -1,14 +1,7 @@
-"use client";
-import ContentList from "@/components/ContentList";
+import { sections } from "@/lib/editorial";
+import { createEditionRoute } from "@/lib/edition-route";
 
-export default function LaVoixDuMairePage() {
-  return (
-    <ContentList
-      rubric="la-voix-du-maire"
-      title="LA VOIX DU MAIRE"
-      subtitle="Messages et actualités directement du bureau du maire"
-      currentCategory="la-voix-du-maire"
-      toExclude="la-voix-du-maire"
-    />
-  );
-}
+const route = createEditionRoute(sections[0]);
+
+export const generateMetadata = route.generateMetadata;
+export default route.Page;

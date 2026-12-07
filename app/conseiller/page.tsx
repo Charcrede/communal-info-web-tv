@@ -1,14 +1,7 @@
-"use client";
-import ContentList from "@/components/ContentList";
+import { sections } from "@/lib/editorial";
+import { createEditionRoute } from "@/lib/edition-route";
 
-export default function ConseillerPage() {
-  return (
-    <ContentList
-      rubric="la-voix-du-conseiller-local"
-      title="LA VOIX DU CONSEILLER LOCAL"
-      subtitle="Initiatives et propositions des conseillers municipaux"
-      currentCategory="conseiller"
-      toExclude="la-voix-du-conseiller-local"
-    />
-  );
-}
+const route = createEditionRoute(sections[2]);
+
+export const generateMetadata = route.generateMetadata;
+export default route.Page;
