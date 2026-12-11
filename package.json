@@ -73,5 +73,10 @@
   "devDependencies": {
     "@nestjs/cli": "^11.0.10",
     "@types/sanitize-html": "2.16.0"
+  },
+  "overrides": {
+    "sanitize-html": {
+      "htmlparser2": "^10.1.0"
+    }
   }
 }
