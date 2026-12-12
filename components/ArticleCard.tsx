@@ -7,6 +7,7 @@ import { articlePath, formatPublicationDate } from "@/lib/editorial";
 import { extractYouTubeId } from "@/lib/utils";
 import { AdSlot } from "./Advertising";
 import ImageGallery from "./ImageGallery";
+import AuthorByline from "./AuthorByline";
 import SharerButtons from "./SharerButtons";
 
 export default function ArticleCard({ article }: { article: Article }) {
@@ -23,7 +24,7 @@ export default function ArticleCard({ article }: { article: Article }) {
         <h1>{article.title}</h1>
         {article.head && <p className="article-deck">{article.head}</p>}
         <div className="article-byline">
-          {article.creator?.name && <span>Par {article.creator.name}</span>}
+          <AuthorByline name={article.creator?.name} />
           {date && <time dateTime={(article.publish_at ?? article.created_at)}>{date}</time>}
         </div>
       </header>

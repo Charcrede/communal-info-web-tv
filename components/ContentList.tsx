@@ -25,18 +25,21 @@ export default function ContentList({ page, path, title, subtitle, home, feed, c
     ? curated.length ? curated : items.slice(0, Math.min(5, Math.max(0, items.length - 2)))
     : [];
   const [featured, ...briefs] = selection;
-  const chosen = new Set(selection.map(itemKey));
+  const rubricLead = !home && page === 1 ? items[0] : undefined;
+  const chosen = new Set((rubricLead ? [rubricLead] : selection).map(itemKey));
   const latest = items.filter(item => !chosen.has(itemKey(item)));
 
   return (
     <div className="edition-width news-edition">
       {firstEdition ? <EditorialWelcome /> : (
-        <div className="section-heading">
+        <div className={home ? "section-heading" : "section-heading rubric-heading"}>
+          {!home && <nav aria-label="Fil de navigation"><Link href="/">Accueil</Link><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav>}
           <h1>{title}{page > 1 && ` · Page ${page}`}</h1>
           {subtitle && <p>{subtitle}</p>}
         </div>
       )}
       <AdSlot placement={home ? "home-top" : "rubric"} />
+      {rubricLead && <ContentCard item={rubricLead} lead rubric={title} />}
       {featured && (
         <section className="featured-edition" aria-labelledby="selection-edition">
           <h2 className="news-divider" id="selection-edition">À la une</h2>
@@ -57,7 +60,7 @@ export default function ContentList({ page, path, title, subtitle, home, feed, c
           {latest.length > 0 && <div className="news-grid">
             {latest.map(item => <ContentCard key={itemKey(item)} item={item} />)}
           </div>}
-          {!latest.length && <p className="news-state">Aucune autre publication pour le moment.</p>}
+          {!items.length && <p className="news-state">Aucune publication pour le moment.</p>}
           {(page > 1 || page < feed.totalPages) && (
             <nav className="news-pagination" aria-label="Pagination">
               {page > 1 && <Link className="news-button" href={pagePath(path, page - 1)}>

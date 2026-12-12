@@ -3,6 +3,7 @@
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Play, X } from "lucide-react";
+import AuthorByline from "@/components/AuthorByline";
 import ImageGallery from "@/components/ImageGallery";
 import SharerButtons from "@/components/SharerButtons";
 import { formatPublicationDate } from "@/lib/editorial";
@@ -11,7 +12,7 @@ import type { Media } from "@/types/article";
 
 const labels = { image: "En images", video: "Web TV", audio: "Audio" };
 
-export default function MediaCard({ media, variant }: { media: Media; variant: string }) {
+export default function MediaCard({ media, variant, compact, rubric }: { media: Media; variant: string; compact?: boolean; rubric?: string }) {
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [previewFailed, setPreviewFailed] = useState(false);
   const videoId = extractYouTubeId(media.youtubeUrl || media.url || "");
@@ -65,13 +66,14 @@ export default function MediaCard({ media, variant }: { media: Media; variant: s
       ) : null}
       <div className="story-copy">
         <div className="media-meta">
-          <p className="section-label">{category}</p>
+          <p className="section-label">{rubric || media.rubric?.name || category}</p>
           {date && <time className="story-time" dateTime={media.created_at}>{date}</time>}
         </div>
-        {title && <h3>{title}</h3>}
+        {title && (rubric ? <h2>{title}</h2> : <h3>{title}</h3>)}
         {media.description?.trim() && <p className="story-summary">{media.description}</p>}
         {media.type === "audio" && <audio className="story-audio" src={media.url} preload="none" controls aria-label={title || category} />}
-        {!variant && <SharerButtons path={shareUrl} title={title || category} />}
+        <AuthorByline name={media.creator?.name} />
+        {!compact && <SharerButtons path={shareUrl} title={title || category} />}
       </div>
       {galleryOpen && <ImageGallery images={[media]} isOpen onClose={() => setGalleryOpen(false)} initialIndex={0} />}
     </article>

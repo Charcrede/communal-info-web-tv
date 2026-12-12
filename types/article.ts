@@ -14,7 +14,8 @@ export interface Media {
   youtubeUrl?: string;
   filename: string;
   size: number;
-  creator:ArticleCreator;
+  creator?: ArticleCreator | null;
+  rubric?: Rubric | null;
   created_at: string;
   updated_at: string;
 }
