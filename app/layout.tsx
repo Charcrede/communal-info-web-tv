@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fr-BJ">
       <body>
         <ThemeProvider>
-          <AdvertisingProvider><NewspaperChrome>{children}</NewspaperChrome></AdvertisingProvider>
+          <AdvertisingProvider><NewspaperChrome description={siteDescription}>{children}</NewspaperChrome></AdvertisingProvider>
         </ThemeProvider>
       </body>
     </html>

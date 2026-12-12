@@ -3,20 +3,20 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowUp, Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { sections } from "@/lib/editorial";
 
 const navigation = [{ name: "À la une", path: "/" }, ...sections];
 
-export default function NewspaperChrome({ children }: { children: React.ReactNode }) {
+export default function NewspaperChrome({ children, description }: { children: React.ReactNode; description: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   return (
     <>
       <a className="skip-link" href="#contenu">Aller au contenu</a>
-      <header className="masthead">
+      <header id="haut-de-page" className="masthead">
         <div className="edition-width masthead-inner">
           <Link href="/" className="brand" onClick={() => setOpen(false)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -46,10 +46,40 @@ export default function NewspaperChrome({ children }: { children: React.ReactNod
       <main id="contenu" tabIndex={-1}>{children}</main>
       <footer className="edition-footer">
         <div className="edition-width">
-          <Link href="/" className="footer-brand">Communal Info Web TV</Link>
-          <nav aria-label="Rubriques en pied de page">
-            {sections.map(({ name, path }) => <Link href={path} key={path}>{name}</Link>)}
-          </nav>
+          <div className="footer-columns">
+            <div className="footer-identity">
+              <Link href="/" className="footer-brand">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/logo.png" alt="" width={64} height={64} loading="lazy" />
+                <span>Communal Info <span className="footer-brand-tv">Web TV</span></span>
+              </Link>
+              <p>{description}</p>
+            </div>
+            <nav aria-labelledby="footer-journal">
+              <h2 id="footer-journal">Le journal</h2>
+              <ul>
+                <li><Link href="/">À la une</Link></li>
+                <li><Link href="/#dernieres-publications">Dernières publications</Link></li>
+              </ul>
+            </nav>
+            <nav aria-labelledby="footer-rubriques">
+              <h2 id="footer-rubriques">Les rubriques</h2>
+              <ul>
+                {sections.map(({ name, path }) => <li key={path}><Link href={path}>{name}</Link></li>)}
+              </ul>
+            </nav>
+            <nav aria-labelledby="footer-informations">
+              <h2 id="footer-informations">Informations</h2>
+              <ul>
+                <li><a href="/rss.xml">Flux RSS</a></li>
+                <li><a href="https://communal-admin.vercel.app/login">Espace rédaction</a></li>
+              </ul>
+            </nav>
+          </div>
+          <div className="footer-bottom">
+            <small>© Communal Info Web TV</small>
+            <a href="#haut-de-page">Retour en haut <ArrowUp size={15} aria-hidden="true" /></a>
+          </div>
         </div>
       </footer>
     </>
