@@ -3,7 +3,6 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import ContentCard, { ContentItem } from "@/components/ContentCard";
 import { AdSlot } from "@/components/Advertising";
 import EditorialWelcome from "@/components/EditorialWelcome";
-import Sidebar from "@/components/Sidebar";
 import { pagePath } from "@/lib/editorial";
 import type { ArticleFeed } from "@/lib/public-content";
 import type { Article } from "@/types/article";
@@ -52,7 +51,7 @@ export default function ContentList({ page, path, title, subtitle, home, feed, c
         </section>
       )}
       {home && <AdSlot placement="home-feed" />}
-      <div className="rubric-layout">
+      <div className="edition-feed">
         <section aria-labelledby="dernieres-publications">
           <h2 className={home ? "news-divider" : "sr-only"} id="dernieres-publications">Dernières publications</h2>
           {latest.length > 0 && <div className="news-grid">
@@ -70,7 +69,6 @@ export default function ContentList({ page, path, title, subtitle, home, feed, c
             </nav>
           )}
         </section>
-        <Sidebar />
       </div>
     </div>
   );

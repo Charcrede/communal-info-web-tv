@@ -137,9 +137,20 @@ export function formatDate (dateString: string) {
   });
 };
 
-export function extractYouTubeId(url: string) {
-  const regExp = /(?:youtube\.com\/.*v=|youtu\.be\/)([a-zA-Z0-9_-]+)/;
-  const match = url.match(regExp);
-  return match ? match[1] : '';
+export function extractYouTubeId(value: string) {
+  try {
+    const url = new URL(value);
+    if (!["https:", "http:"].includes(url.protocol)) return "";
+    const host = url.hostname.replace(/^(www\.|m\.)/, "");
+    const [, section, segment] = url.pathname.split("/");
+    let id = "";
+    if (host === "youtu.be") id = section;
+    if (host === "youtube.com" || host === "youtube-nocookie.com") {
+      id = section === "watch" ? url.searchParams.get("v") ?? "" :
+        ["embed", "shorts", "live"].includes(section) ? segment : "";
+    }
+    return /^[a-zA-Z0-9_-]{11}$/.test(id ?? "") ? id : "";
+  } catch {
+    return "";
+  }
 }
-
